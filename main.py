@@ -21,6 +21,8 @@ def output_path() -> Path:
 
 def main() -> None:
     assert 1 <= len(LINE) <= 280, f"LINE must be 1-280 characters, got {len(LINE)}"
+    assert "\n" not in LINE and "\r" not in LINE, "LINE must be a single line without newlines"
+    assert LINE.strip(), "LINE must not be blank"
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(LINE + "\n", encoding="utf-8")
